@@ -101,7 +101,7 @@ internal class DashboardView(context: Context, private val exit: () -> Unit, pri
         battery = text("", 13f, palette.secondary).apply { gravity = Gravity.END; visibility = if (settings.enabled("battery")) VISIBLE else GONE }
         status.addView(battery)
         content.addView(status, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
-        val body = LinearLayout(context).apply { orientation = if (wide && settings.enabled("clock")) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL; gravity = Gravity.CENTER_VERTICAL; baselineAligned = false }
+        val body = LinearLayout(context).apply { orientation = if (wide && settings.enabled("clock")) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL; gravity = Gravity.CENTER_VERTICAL; isBaselineAligned = false }
         content.addView(body, LinearLayout.LayoutParams(-1, -2))
         val clockPanel = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setPadding(dp(4), dp(8), dp(4), dp(8)) }
         if (settings.enabled("clock")) {
