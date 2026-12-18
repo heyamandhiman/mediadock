@@ -34,7 +34,7 @@ jobs:
             chmod 600 "$HOME/.android/debug.keystore"
           fi
       - name: Compile and check APK
-        run: gradle --no-daemon assembleDebug lintDebug
+        run: gradle --no-daemon assembleDebug lintDebug || (find app/build -name "lint-results-debug.txt" -exec cat {} +; exit 1)
       - name: Name APK
         run: cp app/build/outputs/apk/debug/app-debug.apk MediaDock-v0.2.0.apk
       - name: Upload APK

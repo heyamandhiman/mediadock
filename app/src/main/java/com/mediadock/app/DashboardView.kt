@@ -96,7 +96,7 @@ internal class DashboardView(context: Context, private val exit: () -> Unit, pri
             if (content.layoutParams.width != w) content.layoutParams = LinearLayout.LayoutParams(w, -2)
         }
         val status = horizontal()
-        val brand = text("M E D I A D O C K", 11f, palette.secondary).apply { typeface = Typeface.create("sans-serif-medium", 0) }
+        val brand = text("M E D I A D O C K", 11f, palette.secondary).apply { typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL) }
         status.addView(brand, LinearLayout.LayoutParams(0, -2, 1f))
         battery = text("", 13f, palette.secondary).apply { gravity = Gravity.END; visibility = if (settings.enabled("battery")) VISIBLE else GONE }
         status.addView(battery)
@@ -108,7 +108,7 @@ internal class DashboardView(context: Context, private val exit: () -> Unit, pri
             body.addView(clockPanel, if (wide) LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(16) } else LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
             clockPanel.addView(TextClock(context).apply {
                 textSize = if (wide) 64f else 62f
-                typeface = Typeface.create("sans-serif-thin", 0)
+                typeface = Typeface.create("sans-serif-thin", Typeface.NORMAL)
                 setTextColor(palette.text)
                 gravity = Gravity.CENTER
                 format12Hour = "h:mm a"
@@ -135,7 +135,7 @@ internal class DashboardView(context: Context, private val exit: () -> Unit, pri
         metadataRow.addView(artwork, LinearLayout.LayoutParams(dp(56), dp(56)).apply { marginEnd = dp(12) })
         val names = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_VERTICAL }
         metadataRow.addView(names, LinearLayout.LayoutParams(0, -2, 1f))
-        title = text("Media controls", 20f, palette.text).apply { typeface = Typeface.create("sans-serif-medium", 0); maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
+        title = text("Media controls", 20f, palette.text).apply { typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL); maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
         artist = text("", 13f, palette.secondary).apply { maxLines = 2; ellipsize = TextUtils.TruncateAt.END }
         names.addView(title)
         names.addView(artist)
