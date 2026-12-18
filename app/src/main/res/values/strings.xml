@@ -9,7 +9,7 @@
     <string name="exit">Exit screensaver</string>
     <string name="settings">Open screensaver settings</string>
     <string name="setup_title">Your music, within reach.</string>
-    <string name="setup_body">1. Open screensaver settings.\n2. Select MediaDock.\n3. Set it to start while charging.\n4. Start music in your usual app, then let the screen time out.\n\nMediaDock sends standard Android media commands. It does not read your music, notifications or account data.</string>
+    <string name="setup_body">1. Open screensaver settings.\n2. Select MediaDock.\n3. Set it to start while charging.\n4. Start music in your usual app, then let the screen time out.\n\nMediaDock sends standard Android media commands. Optional notification access enables active media session details. No account or internet connection is required.</string>
     <string name="settings_error">Open Settings, then search for Screen saver.</string>
     <string name="volume_error">Media volume cannot be changed on this device or output.</string>
     <string name="media_error">Android could not send this media command.</string>

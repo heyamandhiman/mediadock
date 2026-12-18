@@ -24,14 +24,23 @@ jobs:
       - name: Install Android SDK packages
         run: >-
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;34.0.0'
+      - name: Restore optional persistent test signing key
+        env:
+          MEDIADOCK_DEBUG_KEYSTORE_BASE64: ${{ secrets.MEDIADOCK_DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$MEDIADOCK_DEBUG_KEYSTORE_BASE64" ]; then
+            mkdir -p "$HOME/.android"
+            printf '%s' "$MEDIADOCK_DEBUG_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
+            chmod 600 "$HOME/.android/debug.keystore"
+          fi
       - name: Compile and check APK
         run: gradle --no-daemon assembleDebug lintDebug
       - name: Name APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk MediaDock-v0.1.0.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk MediaDock-v0.2.0.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MediaDock-APK
-          path: MediaDock-v0.1.0.apk
+          path: MediaDock-v0.2.0.apk
           if-no-files-found: error
           retention-days: 30
